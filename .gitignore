@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# IDE
+.vscode/
+
+# Patient data and generated files
+data/*
+!data/.gitkeep
+
+# Model weights
+weights/*.pt
+
+# Temporary files
+*.log
+.DS_Store

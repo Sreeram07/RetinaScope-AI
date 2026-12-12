@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetinaScope AI | Diabetic Retinopathy Screening</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%236366f1'/%3E%3Ccircle cx='12' cy='12' r='4' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+      <circle cx="16" cy="16" r="15" fill="url(#lg)"/><path d="M4 16c3-5.5 7-8 12-8s9 2.500 12 8c-3 5.500-7 8-12 8S7 21.500 4 16z" fill="none" stroke="#fff" stroke-width="1.800"/>
+      <circle cx="16" cy="16" r="4.500" fill="#fff"/><circle cx="16" cy="16" r="2" fill="#4f46e5"/>
+    </svg>
+    <div><b>RetinaScope</b> <span class="ai">AI</span><small>Diabetic retinopathy screening support</small></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="analyze">Analyze</button>
+    <button class="tab" data-view="history">History</button>
+    <button class="tab" data-view="dashboard">Dashboard</button>
+  </nav>
+  <div class="right">
+    <span id="modeBadge" class="badge" hidden></span>
+    <button class="icon-btn" id="themeBtn" title="Toggle light / dark" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ANALYZE -->
+  <section id="view-analyze" class="view active">
+    <div class="hero">
+      <h1>Detect diabetic retinopathy <span class="grad">in seconds</span></h1>
+      <p>Upload a retinal fundus image, add the patient's clinical details, and get a graded result with a visual explanation of what the model looked at.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="step">1</span> Retinal image</h3>
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="image/*" hidden>
+          <div id="dropEmpty">
+            <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <b>Drop a fundus image here</b>
+            <span>or click to browse (PNG, JPG, up to 15 MB)</span>
+          </div>
+          <img id="preview" alt="Selected image preview" hidden>
+        </label>
+        <button class="link" id="clearImg" hidden type="button">Remove image</button>
+      </div>
+
+      <div class="card">
+        <h3><span class="step">2</span> Patient details <small>(optional)</small></h3>
+        <div class="fields">
+          <div class="f wide"><label>Patient name / ID</label><input id="patient_name" placeholder="e.g. Ravi Kumar"></div>
+          <div class="f"><label>Age (years)</label><input id="age" type="number" min="0" max="120" placeholder="55"></div>
+          <div class="f"><label>Sex</label>
+            <select id="sex"><option value="">Not specified</option><option value="male">Male</option><option value="female">Female</option></select></div>
+          <div class="f"><label>Diabetes duration (years)</label><input id="dm_duration" type="number" min="0" step="0.5" placeholder="8"></div>
+          <div class="f"><label>HbA1c (%)</label><input id="hba1c" type="number" min="3" max="20" step="0.1" placeholder="8.2"></div>
+          <div class="f"><label>Systolic BP (mmHg)</label><input id="sbp" type="number" min="60" max="260" placeholder="140"></div>
+          <div class="f"><label>BMI</label><input id="bmi" type="number" min="10" max="70" step="0.1" placeholder="27"></div>
+          <div class="f wide"><label>Notes</label><input id="notes" placeholder="Anything worth recording"></div>
+        </div>
+        <button class="btn primary big" id="analyzeBtn" type="button">
+          <span class="spin" hidden></span><span class="lbl">Analyze image</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="result"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="view-history" class="view">
+    <div class="toolbar">
+      <h2>Scan history</h2>
+      <input id="search" class="search" placeholder="Search by patient name">
+    </div>
+    <div class="card flush"><div id="historyBody"></div></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="view-dashboard" class="view">
+    <h2>Overview</h2>
+    <div class="stats" id="stats"></div>
+    <div class="card"><h3>Grade distribution</h3><div id="dist"></div></div>
+  </section>
+</main>
+
+<footer>
+  <p id="disclaimer">Decision-support tool built for an academic mini project. It is not a medical device and does not replace an examination by a qualified clinician.</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
