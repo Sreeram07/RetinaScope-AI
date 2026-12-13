@@ -3,105 +3,278 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RetinaScope AI | Diabetic Retinopathy Screening</title>
+<meta name="theme-color" content="#090e1d">
+<title>RetinaScope AI | Intelligent Retinal Screening</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%236366f1'/%3E%3Ccircle cx='12' cy='12' r='4' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 <div class="bg-glow"></div>
 
-<header class="topbar">
-  <div class="brand">
-    <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
-      <circle cx="16" cy="16" r="15" fill="url(#lg)"/><path d="M4 16c3-5.5 7-8 12-8s9 2.500 12 8c-3 5.500-7 8-12 8S7 21.500 4 16z" fill="none" stroke="#fff" stroke-width="1.800"/>
-      <circle cx="16" cy="16" r="4.500" fill="#fff"/><circle cx="16" cy="16" r="2" fill="#4f46e5"/>
-    </svg>
-    <div><b>RetinaScope</b> <span class="ai">AI</span><small>Diabetic retinopathy screening support</small></div>
-  </div>
-  <nav class="tabs" id="tabs">
-    <button class="tab active" data-view="analyze">Analyze</button>
-    <button class="tab" data-view="history">History</button>
-    <button class="tab" data-view="dashboard">Dashboard</button>
-  </nav>
-  <div class="right">
-    <span id="modeBadge" class="badge" hidden></span>
-    <button class="icon-btn" id="themeBtn" title="Toggle light / dark" aria-label="Toggle theme">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
-    </button>
-  </div>
-</header>
+<!-- AUTHENTICATION -->
+<section id="authScreen" class="auth-screen">
+  <div class="auth-shell">
 
-<main>
-  <!-- ANALYZE -->
-  <section id="view-analyze" class="view active">
-    <div class="hero">
-      <h1>Detect diabetic retinopathy <span class="grad">in seconds</span></h1>
-      <p>Upload a retinal fundus image, add the patient's clinical details, and get a graded result with a visual explanation of what the model looked at.</p>
-    </div>
-
-    <div class="grid2">
-      <div class="card">
-        <h3><span class="step">1</span> Retinal image</h3>
-        <label class="drop" id="drop" for="file">
-          <input type="file" id="file" accept="image/*" hidden>
-          <div id="dropEmpty">
-            <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.500"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-            <b>Drop a fundus image here</b>
-            <span>or click to browse (PNG, JPG, up to 15 MB)</span>
-          </div>
-          <img id="preview" alt="Selected image preview" hidden>
-        </label>
-        <button class="link" id="clearImg" hidden type="button">Remove image</button>
+    <div class="auth-visual">
+      <div class="auth-brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="url(#brandGradient)"/>
+            <defs><linearGradient id="brandGradient"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+            <path d="M4 16c3-5.5 7-8 12-8s9 2.5 12 8c-3 5.5-7 8-12 8S7 21.5 4 16z" fill="none" stroke="white" stroke-width="1.8"/>
+            <circle cx="16" cy="16" r="4.5" fill="white"/>
+            <circle cx="16" cy="16" r="2" fill="#4f46e5"/>
+          </svg>
+        </span>
+        <span>RetinaScope <b>AI</b></span>
       </div>
 
-      <div class="card">
-        <h3><span class="step">2</span> Patient details <small>(optional)</small></h3>
-        <div class="fields">
-          <div class="f wide"><label>Patient name / ID</label><input id="patient_name" placeholder="e.g. Ravi Kumar"></div>
-          <div class="f"><label>Age (years)</label><input id="age" type="number" min="0" max="120" placeholder="55"></div>
-          <div class="f"><label>Sex</label>
-            <select id="sex"><option value="">Not specified</option><option value="male">Male</option><option value="female">Female</option></select></div>
-          <div class="f"><label>Diabetes duration (years)</label><input id="dm_duration" type="number" min="0" step="0.5" placeholder="8"></div>
-          <div class="f"><label>HbA1c (%)</label><input id="hba1c" type="number" min="3" max="20" step="0.1" placeholder="8.2"></div>
-          <div class="f"><label>Systolic BP (mmHg)</label><input id="sbp" type="number" min="60" max="260" placeholder="140"></div>
-          <div class="f"><label>BMI</label><input id="bmi" type="number" min="10" max="70" step="0.1" placeholder="27"></div>
-          <div class="f wide"><label>Notes</label><input id="notes" placeholder="Anything worth recording"></div>
+      <div class="visual-content">
+        <span class="eyebrow"><span class="pulse-dot"></span> AI-POWERED SCREENING SUPPORT</span>
+        <h1>A clearer view.<br><span>Earlier awareness.</span></h1>
+        <p>Explore retinal image analysis with explainable AI, visual insights and organised screening records.</p>
+
+        <div class="eye-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="eye-glow"></div>
+          <svg class="eye-illustration" viewBox="0 0 420 280" fill="none">
+            <defs>
+              <radialGradient id="retina" cx="50%" cy="50%" r="55%">
+                <stop stop-color="#f5a27d"/>
+                <stop offset=".45" stop-color="#bd5269"/>
+                <stop offset="1" stop-color="#381d4c"/>
+              </radialGradient>
+              <linearGradient id="eyeLine" x1="40" y1="40" x2="380" y2="240">
+                <stop stop-color="#a5b4fc"/>
+                <stop offset="1" stop-color="#22d3ee"/>
+              </linearGradient>
+            </defs>
+            <path d="M35 140C85 53 145 26 210 26s125 27 175 114c-50 87-110 114-175 114S85 227 35 140Z" fill="#111a35" stroke="url(#eyeLine)" stroke-width="3"/>
+            <ellipse cx="210" cy="140" rx="91" ry="91" fill="url(#retina)" stroke="#fda4af" stroke-opacity=".7" stroke-width="2"/>
+            <circle cx="210" cy="140" r="40" fill="#211a3e" stroke="#fbcfe8" stroke-opacity=".7" stroke-width="2"/>
+            <circle cx="210" cy="140" r="14" fill="#f8fafc"/>
+            <g stroke="#fecaca" stroke-width="2" stroke-linecap="round" opacity=".8">
+              <path d="M210 100C184 84 168 67 158 54M210 101C233 78 250 64 270 57M250 130C286 110 308 100 333 98M250 151C282 170 303 190 320 211M210 180C197 204 189 222 185 239M171 150C139 158 111 176 90 199M172 128C143 108 124 91 108 70"/>
+              <path d="M158 54l-13-7m125 10 13-12m50 53 12-12m-25 125 15 12m-135 16-9 15m-99-45-15 7"/>
+            </g>
+            <circle cx="210" cy="140" r="108" stroke="#67e8f9" stroke-opacity=".2" stroke-dasharray="4 8"/>
+          </svg>
+          <span class="scan-label label-top">RETINAL IMAGE</span>
+          <span class="scan-label label-bottom">EXPLAINABLE AI</span>
         </div>
-        <button class="btn primary big" id="analyzeBtn" type="button">
-          <span class="spin" hidden></span><span class="lbl">Analyze image</span>
-        </button>
+
+        <div class="visual-foot">
+          <span><i></i> Image analysis</span>
+          <span><i></i> Grad-CAM insights</span>
+          <span><i></i> Scan history</span>
+        </div>
       </div>
+      <div class="visual-footer">RETINASCOPE AI <span>•</span> ACADEMIC SCREENING SUPPORT PROJECT</div>
     </div>
 
-    <div id="result"></div>
-  </section>
+    <div class="auth-panel">
+      <div class="auth-panel-top">
+        <span class="mobile-brand">RetinaScope <b>AI</b></span>
+        <button class="icon-btn" id="authThemeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      </div>
 
-  <!-- HISTORY -->
-  <section id="view-history" class="view">
-    <div class="toolbar">
-      <h2>Scan history</h2>
-      <input id="search" class="search" placeholder="Search by patient name">
+      <!-- LOGIN -->
+      <div id="loginView" class="auth-form-view">
+        <span class="form-kicker">WELCOME BACK</span>
+        <h2>Sign in to your account</h2>
+        <p class="form-subtitle">Access your screening workspace and records.</p>
+
+        <form id="loginForm">
+          <div class="auth-field">
+            <label for="loginEmail">Email address</label>
+            <div class="input-wrap">
+              <span class="field-icon">✉</span>
+              <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="loginPassword">Password</label>
+            <div class="input-wrap">
+              <span class="field-icon">⌑</span>
+              <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" data-password="loginPassword">Show</button>
+            </div>
+          </div>
+          <p class="auth-error" id="loginError" role="alert"></p>
+          <button class="auth-submit" id="loginSubmit" type="submit">
+            <span>Sign in</span><span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="auth-switch">New to RetinaScope AI? <button type="button" data-auth-view="register">Create an account</button></div>
+        <div class="auth-divider"><span>OR</span></div>
+        <a class="admin-entry" href="/admin"> <span>♙</span> Administrator access <span>→</span></a>
+        <p class="auth-legal">By signing in, you agree to use this application responsibly. This is an academic decision-support prototype, not a medical device.</p>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registerView" class="auth-form-view" hidden>
+        <span class="form-kicker">GET STARTED</span>
+        <h2>Create your account</h2>
+        <p class="form-subtitle">Set up your personal screening workspace.</p>
+
+        <form id="registerForm">
+          <div class="auth-field">
+            <label for="registerName">Full name</label>
+            <div class="input-wrap">
+              <span class="field-icon">♙</span>
+              <input id="registerName" name="name" type="text" placeholder="Your full name" autocomplete="name" minlength="2" maxlength="80" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="registerEmail">Email address</label>
+            <div class="input-wrap">
+              <span class="field-icon">✉</span>
+              <input id="registerEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="registerPassword">Create password</label>
+            <div class="input-wrap">
+              <span class="field-icon">⌑</span>
+              <input id="registerPassword" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required>
+              <button class="password-toggle" type="button" data-password="registerPassword">Show</button>
+            </div>
+          </div>
+          <p class="auth-hint">Use at least 8 characters for your password.</p>
+          <p class="auth-error" id="registerError" role="alert"></p>
+          <button class="auth-submit" id="registerSubmit" type="submit">
+            <span>Create account</span><span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div class="auth-switch">Already have an account? <button type="button" data-auth-view="login">Sign in</button></div>
+        <p class="auth-legal">Your account is for accessing your own screening workspace. Administrator accounts are created separately.</p>
+      </div>
+
+      <div class="auth-bottom"><span class="secure-mark">✦</span> Your workspace. Your screening records.</div>
     </div>
-    <div class="card flush"><div id="historyBody"></div></div>
-  </section>
+  </div>
+</section>
 
-  <!-- DASHBOARD -->
-  <section id="view-dashboard" class="view">
-    <h2>Overview</h2>
-    <div class="stats" id="stats"></div>
-    <div class="card"><h3>Grade distribution</h3><div id="dist"></div></div>
-  </section>
-</main>
+<!-- CUSTOMER APPLICATION -->
+<div id="appShell" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+        <circle cx="16" cy="16" r="15" fill="url(#lg)"/>
+        <path d="M4 16c3-5.5 7-8 12-8s9 2.5 12 8c-3 5.5-7 8-12 8S7 21.5 4 16z" fill="none" stroke="#fff" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="4.5" fill="#fff"/><circle cx="16" cy="16" r="2" fill="#4f46e5"/>
+      </svg>
+      <div><b>RetinaScope</b> <span class="ai">AI</span><small>Diabetic retinopathy screening support</small></div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="home">Home</button>
+      <button class="tab" data-view="analyze">Analyze</button>
+      <button class="tab" data-view="history">History</button>
+      <button class="tab" data-view="dashboard">My Scans</button>
+    </nav>
+    <div class="right">
+      <span id="modeBadge" class="badge" hidden></span>
+      <span id="customerName" class="customer-name"></span>
+      <button class="icon-btn" id="themeBtn" title="Toggle light / dark" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="logout-btn" id="logoutBtn" type="button">Log out ↗</button>
+    </div>
+  </header>
 
-<footer>
-  <p id="disclaimer">Decision-support tool built for an academic mini project. It is not a medical device and does not replace an examination by a qualified clinician.</p>
-</footer>
+  <main>
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <span class="form-kicker">YOUR SCREENING WORKSPACE</span>
+        <h1>Welcome back, <span class="grad" id="homeCustomerName">there</span>.</h1>
+        <p>Your personal space to review retinal screening activity, start a new analysis and revisit previous reports.</p>
+        <button class="btn primary big" id="homeAnalyzeBtn" type="button">＋ Start new analysis</button>
+      </div>
 
-<div class="modal" id="modal" hidden>
-  <div class="modal-box"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div>
+      <div class="stats" id="homeStats">
+        <div class="card"><span class="muted">Total scans</span><h2 id="homeTotalScans">—</h2><small>Your saved screening records</small></div>
+        <div class="card"><span class="muted">Referable scans</span><h2 id="homeReferableScans">—</h2><small>Grade 2 and above in this prototype</small></div>
+        <div class="card"><span class="muted">Latest scan</span><h2 id="homeLatestDate">—</h2><small id="homeLatestResult">No scans yet</small></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div><h2>Recent scans</h2><p class="muted">Your latest screening records</p></div>
+          <button class="btn" id="homeViewHistoryBtn" type="button">View all history →</button>
+        </div>
+        <div id="homeRecentScans"><div class="empty">Loading your recent scans…</div></div>
+      </div>
+      <p class="auth-legal">RetinaScope AI is an academic screening-support prototype, not a medical device. Results do not replace assessment by a qualified clinician.</p>
+    </section>
+
+    <section id="view-analyze" class="view">
+      <div class="hero">
+        <h1>Detect diabetic retinopathy <span class="grad">in seconds</span></h1>
+        <p>Upload a retinal fundus image, add the patient's clinical details, and get a graded result with a visual explanation of what the model looked at.</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3><span class="step">1</span> Retinal image</h3>
+          <label class="drop" id="drop" for="file">
+            <input type="file" id="file" accept="image/*" hidden>
+            <div id="dropEmpty">
+              <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              <b>Drop a fundus image here</b>
+              <span>or click to browse (PNG, JPG, up to 15 MB)</span>
+            </div>
+            <img id="preview" alt="Selected image preview" hidden>
+          </label>
+          <button class="link" id="clearImg" hidden type="button">Remove image</button>
+        </div>
+        <div class="card">
+          <h3><span class="step">2</span> Patient details <small>(optional)</small></h3>
+          <div class="fields">
+            <div class="f wide"><label>Patient name / ID</label><input id="patient_name" placeholder="e.g. Ravi Kumar"></div>
+            <div class="f"><label>Age (years)</label><input id="age" type="number" min="0" max="120" placeholder="55"></div>
+            <div class="f"><label>Sex</label><select id="sex"><option value="">Not specified</option><option value="male">Male</option><option value="female">Female</option></select></div>
+            <div class="f"><label>Diabetes duration (years)</label><input id="dm_duration" type="number" min="0" step="0.5" placeholder="8"></div>
+            <div class="f"><label>HbA1c (%)</label><input id="hba1c" type="number" min="3" max="20" step="0.1" placeholder="8.2"></div>
+            <div class="f"><label>Systolic BP (mmHg)</label><input id="sbp" type="number" min="60" max="260" placeholder="140"></div>
+            <div class="f"><label>BMI</label><input id="bmi" type="number" min="10" max="70" step="0.1" placeholder="27"></div>
+            <div class="f wide"><label>Notes</label><input id="notes" placeholder="Anything worth recording"></div>
+          </div>
+          <button class="btn primary big" id="analyzeBtn" type="button"><span class="spin" hidden></span><span class="lbl">Analyze image</span></button>
+        </div>
+      </div>
+      <div id="result"></div>
+    </section>
+
+    <section id="view-history" class="view">
+      <div class="toolbar"><h2>Scan history</h2><input id="search" class="search" placeholder="Search by patient name"></div>
+      <div class="card flush"><div id="historyBody"></div></div>
+    </section>
+
+    <section id="view-dashboard" class="view">
+      <div class="hero">
+        <h1>My Dashboard</h1>
+        <p>Your personal scan statistics and diabetic retinopathy grade distribution.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="card"><h3>Grade distribution</h3><div id="dist"></div></div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="disclaimer">Decision-support tool built for an academic mini project. It is not a medical device and does not replace an examination by a qualified clinician.</p>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box"><button class="close" id="modalClose" aria-label="Close">&times;</button><div id="modalBody"></div></div>
+  </div>
 </div>
+
 <div class="toast" id="toast" hidden></div>
 <script src="/static/app.js"></script>
+<script src="/static/home.js"></script>
+<script src="/static/auth.js"></script>
 </body>
 </html>

@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetinaScope AI | Admin</title>
+    <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+    <form id="adminLoginForm" class="login-card">
+        <div class="brand-icon">R</div>
+        <p class="eyebrow">RETINASCOPE AI</p>
+        <h1>Admin Portal</h1>
+        <p class="muted">Sign in to manage your application.</p>
+
+        <label>Email address</label>
+        <input id="adminEmail" type="email" required
+               placeholder="Administrator email">
+
+        <label>Password</label>
+        <input id="adminPassword" type="password" required
+               placeholder="Enter password">
+
+        <p id="loginError" class="error"></p>
+        <button id="loginButton" type="submit">Sign in</button>
+
+        <a href="/" class="back-link">← Back to customer portal</a>
+    </form>
+</div>
+
+<div id="dashboard" hidden>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <strong>RetinaScope</strong>
+                <small>ADMIN CONSOLE</small>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-item active" data-section="overview">▦ Overview</button>
+            <button class="nav-item" data-section="users">♙ Users</button>
+            <button class="nav-item" data-section="scans">◎ Scan Monitoring</button>
+            <button class="nav-item" data-section="activities">◷ Activity Logs</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div id="adminIdentity">Administrator</div>
+            <button id="logoutButton" class="logout-button">Sign out ↗</button>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">RETINASCOPE AI / ADMIN</p>
+                <h1 id="pageTitle">Overview</h1>
+            </div>
+            <span class="admin-badge">Administrator</span>
+        </header>
+
+        <section id="overviewSection" class="section">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">CONTROL CENTER</p>
+                    <h2>Welcome back, Administrator</h2>
+                    <p>Monitor customers, screening activity and application usage.</p>
+                </div>
+                <div class="welcome-icon">✦</div>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span>Total Customers</span>
+                    <strong id="totalUsers">0</strong>
+                    <small>Registered accounts</small>
+                </article>
+                <article class="stat-card">
+                    <span>Active Customers</span>
+                    <strong id="activeUsers">0</strong>
+                    <small>Currently active accounts</small>
+                </article>
+                <article class="stat-card">
+                    <span>Total Scans</span>
+                    <strong id="totalScans">0</strong>
+                    <small>All customer scans</small>
+                </article>
+                <article class="stat-card">
+                    <span>Today's Scans</span>
+                    <strong id="todayScans">0</strong>
+                    <small>Scans recorded today</small>
+                </article>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Scan Distribution</h2>
+                        <p>Distribution of diabetic retinopathy grades</p>
+                    </div>
+                </div>
+                <div id="gradeDistribution" class="distribution"></div>
+            </div>
+        </section>
+
+        <section id="usersSection" class="section" hidden>
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Customer Management</h2>
+                        <p>View and manage registered accounts.</p>
+                    </div>
+                    <button class="refresh-button" data-refresh="users">Refresh</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Joined</th>
+                                <th>Scans</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="scansSection" class="section" hidden>
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Scan Monitoring</h2>
+                        <p>View screening records across all customers.</p>
+                    </div>
+                    <button class="refresh-button" data-refresh="scans">Refresh</button>
+                </div>
+                <input id="scanSearch" class="search"
+                       placeholder="Search by patient name">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Customer</th>
+                                <th>Grade</th>
+                                <th>Confidence</th>
+                                <th>Mode</th>
+                                <th>Date</th>
+                                <th>Report</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scansTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="activitiesSection" class="section" hidden>
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Activity Logs</h2>
+                        <p>Track customer and administrator actions.</p>
+                    </div>
+                    <button class="refresh-button" data-refresh="activities">Refresh</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activitiesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <p id="dashboardError" class="error"></p>
+        <footer>RetinaScope AI · Administrative Workspace</footer>
+    </main>
+</div>
+
+<script src="/static/admin.js"></script>
+</body>
+</html>
